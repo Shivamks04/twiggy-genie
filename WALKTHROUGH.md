@@ -16,6 +16,9 @@ the `app` package, though `python -m pytest` worked locally because it adds the 
 Fixed with `pythonpath = .` in pytest.ini. Also, a closed-restaurant test
 looked only in Bengaluru, where none matched; it now searches every city.
 
+On the live site, two more: a refused cart change gave no reason (now stated by code), and an empty model reply
+showed as "Done." (now retried, with an honest message if it still fails).
+
 **One eval failure and what you changed.** Fill this in after the first real eval run (evals/results.md).
 Do not invent one.
 

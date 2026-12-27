@@ -194,3 +194,16 @@ def test_genie_explains_a_refused_change(base, new_user, monkeypatch):
     reply = chat(base, token, "make it two")[-1]["reply"]
     assert "above the ₹300 limit" in reply and f"budget ₹{d['price'] * 2}" in reply
     assert "1 ×" in reply  # the unchanged cart is still previewed
+
+
+def test_empty_model_reply_is_retried(monkeypatch):
+    bodies = ['data: {"error": {"message": "tool_use_failed"}}\n\n',
+              'data: {"choices": [{"delta": {"content": "Hi"}}]}\n\ndata: [DONE]\n\n']
+    real = httpx.AsyncClient
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, text=bodies.pop(0)))
+    monkeypatch.setattr(agent.httpx, "AsyncClient", lambda **k: real(transport=transport))
+
+    async def run():
+        return [x async for x in agent.llm_stream([], [])]
+
+    assert asyncio.run(run())[-1][1][0]["content"] == "Hi" and not bodies

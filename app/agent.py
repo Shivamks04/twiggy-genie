@@ -1,6 +1,7 @@
 """Genie: an LLM with tool calling on top of the same MCP server external assistants use."""
 import asyncio
 import json
+import logging
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -17,6 +18,7 @@ MODEL_TOOLS = {"search_restaurants", "get_menu", "add_to_cart", "view_cart", "tr
 # Arguments that carry safety limits are filled in by code.
 HIDDEN_ARGS = {"diet", "exclude_allergens", "max_total"}
 MAX_ROUNDS = 6
+log = logging.getLogger("genie")
 
 SYSTEM = """You are Genie, Twiggy's food ordering agent. Use the tools; never invent dishes, ids or prices.
 Rules:
@@ -76,6 +78,8 @@ async def llm_stream(messages: list, tools: list):
     """Yield ('token', text) while streaming, then ('message', {...}, usage). OpenAI-compatible."""
     body = {"model": config.LLM_MODEL, "messages": messages, "tools": tools, "temperature": 0.1,
             "stream": True, "stream_options": {"include_usage": True}}
+    if "gpt-oss" in config.LLM_MODEL:
+        body["reasoning_effort"] = "low"
     headers = {"Authorization": f"Bearer {config.LLM_API_KEY}"}
     async with httpx.AsyncClient(timeout=60) as http:
         for attempt in range(5):
@@ -89,11 +93,12 @@ async def llm_stream(messages: list, tools: list):
                 if res.status_code != 200:
                     detail = (await res.aread())[:200].decode(errors="replace")
                     raise RuntimeError(f"LLM error {res.status_code}: {detail}")
-                text, calls, usage = "", {}, {}
+                text, calls, usage, failed = "", {}, {}, None
                 async for line in res.aiter_lines():
                     if not line.startswith("data:") or line.endswith("[DONE]"):
                         continue
                     chunk = json.loads(line[5:])
+                    failed = chunk.get("error") or failed  # Groq can report errors mid-stream
                     usage = chunk.get("usage") or (chunk.get("x_groq") or {}).get("usage") or usage
                     for choice in chunk.get("choices") or []:
                         delta = choice.get("delta") or {}
@@ -106,6 +111,12 @@ async def llm_stream(messages: list, tools: list):
                             fn = tc.get("function") or {}
                             call["name"] = fn.get("name") or call["name"]
                             call["args"] += fn.get("arguments") or ""
+                if not text and (failed or not calls):
+                    log.warning("empty model reply (attempt %s): %s", attempt + 1, str(failed)[:300])
+                    if attempt < 2:
+                        body["temperature"] = 0.4  # a different sample usually gets through
+                        continue
+                    calls = {}
                 message = {"role": "assistant", "content": text}
                 if calls:
                     message["tool_calls"] = [
@@ -273,8 +284,7 @@ async def run_turn(user: dict, token: str, text: str):
                             state["pending"] = _pending(data)
                             reply += "\n\n" + _preview_text(data)
     except Exception as exc:  # show a clean message; details go to the log
-        import logging
-        logging.getLogger("genie").exception("turn failed")
+        log.exception("turn failed")
         leaf = exc
         while getattr(leaf, "exceptions", None):
             leaf = leaf.exceptions[0]
@@ -282,7 +292,7 @@ async def run_turn(user: dict, token: str, text: str):
                  if "LLM error 429" in str(leaf) else "Something went wrong on my side. Please try again.")
         yield {"type": "error", "message": str(leaf)[:200]}
 
-    reply = reply.strip() or "Done."
+    reply = reply.strip() or "I didn't get an answer that time. Please send that again."
     state["history"] = (state["history"] + [{"role": "user", "content": text},
                                             {"role": "assistant", "content": reply}])[-12:]
     save_state(user["id"], state)

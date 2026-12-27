@@ -40,6 +40,12 @@ Create a Postgres database on Neon, then on Render choose New → Blueprint, pic
 results here. Task success needs: the right kind of response, no diet, allergen or budget violation, no
 order before "yes", and an order after it. The checks are in `evals/run.py`.
 
+**First run: 15/30, 0 violations** ([details](evals/results_run1.md)). Two causes. The model invented search
+filters (cuisine, price cap) the user never gave and then found nothing; the code now takes filters only from
+the user's words and drops the model's guesses when a search is empty. The script also failed correct refusals:
+Bengaluru, Delhi and Pune have no biryani in the dataset. The script was changed to expect a refusal there, so
+the two runs are not measured identically.
+
 <!-- evals -->
 Run: 2026-12-27 17:12 UTC, 30 intents, model `openai/gpt-oss-120b`, https://twiggy-genie-3l34.onrender.com
 

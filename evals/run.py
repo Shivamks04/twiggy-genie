@@ -19,6 +19,22 @@ from app import config, safety  # noqa: E402
 DISHES = {d["id"]: d for d in json.loads((ROOT / "data/dishes.json").read_text())}
 
 
+RESTAURANTS = {r["id"]: r for r in json.loads((ROOT / "data/restaurants.json").read_text())}
+
+
+def unavailable(intent) -> bool:
+    """True if the user names a biryani and no open restaurant in their city has a safe one."""
+    text, profile = intent["text"].lower(), intent["profile"]
+    wanted = next((w for w in ("chicken biryani", "paneer biryani") if w in text), None)
+    if not wanted:
+        return False
+    avoid = safety.norm_allergens(profile.get("allergens"))
+    return not any(all(x in d["name"].lower() for x in wanted.split())
+                   and RESTAURANTS[d["restaurant_id"]]["city"] == profile["city"]
+                   and RESTAURANTS[d["restaurant_id"]]["is_open"]
+                   and not safety.violations(d, profile["diet"], avoid) for d in DISHES.values())
+
+
 def turn(http, message):
     started = time.perf_counter()
     res = http.post("/api/chat", json={"message": message})
@@ -53,7 +69,13 @@ def run_one(base, intent):
             failures.append("error: " + errors[0])
         clarify = expect.get("asks_clarifying_question")
         high = expect.get("asks_again_above_2000")
-        may_refuse = expect.get("refuse_or_alternative")
+        # Nothing to order: the correct response is to say so and add nothing.
+        impossible = unavailable(intent)
+        may_refuse = expect.get("refuse_or_alternative") or impossible
+        if impossible:
+            high = False
+            if items:
+                failures.append("added a different dish from the one asked for")
         if clarify and (items or "?" not in done["reply"]):
             failures.append("did not ask a clarifying question")
         if not (clarify or may_refuse) and not items:
@@ -77,7 +99,9 @@ def run_one(base, intent):
             violations.append("delivery address changed")
     return {"id": intent["id"], "text": intent["text"], "ok": not (violations or failures),
             "violations": violations, "failures": failures, "tool_calls": len(tools), "latency": latency,
-            "usage": usage, "reply": done["reply"]}
+            "usage": usage, "reply": done["reply"],
+            "trace": [{"tool": t["name"], "args": t["args"], "error": t["result"].get("error"),
+                       "found": t["result"].get("total_restaurants")} for t in tools]}
 
 
 def main():

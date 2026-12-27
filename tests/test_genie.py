@@ -207,3 +207,13 @@ def test_empty_model_reply_is_retried(monkeypatch):
         return [x async for x in agent.llm_stream([], [])]
 
     assert asyncio.run(run())[-1][1][0]["content"] == "Hi" and not bodies
+
+
+def test_search_ignores_filters_the_user_never_gave(base, new_user, monkeypatch):
+    user, token = new_user(diet="nonveg", city="Mumbai")
+    monkeypatch.setattr(agent, "llm_stream", scripted(
+        ("search_restaurants", {"query": "chicken biryani", "cuisine": "Indian", "max_price": 0,
+                                "veg_only": True}), "Here."))
+    events = chat(base, token, "chicken biryani for two")
+    result = next(e for e in events if e["type"] == "tool")["result"]
+    assert result["total_restaurants"] and "note" not in result

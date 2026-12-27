@@ -24,6 +24,14 @@ _VAGUE = re.compile(r"^((i (want|need)|get me|order( me)?|give me)\s+)?(somethin
 _CHECKOUT = re.compile(r"\b(checkout|check out|place|preview|confirm|bill|that'?s all|order it)\b")
 
 
+_HINGLISH = re.compile(r"\b(hai|haan|nahi|chahiye|khana|khilao|mujhe|kuch|karo|kar do|ke andar|bhejo|mangao|"
+                       r"mangwao|teekha|accha|bhook|wala|aur)\b", re.I)
+
+
+def is_hinglish(text: str) -> bool:
+    return bool(_HINGLISH.search(text))
+
+
 def _norm(text: str) -> str:
     return re.sub(r"[.!?]+$", "", " ".join(text.lower().split())).strip()
 

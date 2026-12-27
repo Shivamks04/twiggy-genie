@@ -1,0 +1,21 @@
+name: evals
+on:
+  workflow_dispatch:
+    inputs:
+      base_url: {description: "Live app URL (https://...)", required: true}
+permissions: {contents: write}
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install httpx==0.29.0
+      - run: python evals/run.py --base "$BASE"
+        env: {BASE: "${{ inputs.base_url }}"}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md evals/results.md evals/results.json
+          git commit -m "evals: results from live run" && git push

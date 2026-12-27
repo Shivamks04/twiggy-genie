@@ -14,6 +14,9 @@ BASE = sys.argv[1].rstrip("/")
 
 async def main():
     assert httpx.post(f"{BASE}/mcp", json={}, timeout=90).status_code == 401, "/mcp open without a token"
+    for email in ("veg@demo.twiggy.test", "nonveg@demo.twiggy.test"):
+        httpx.post(f"{BASE}/api/login", json={"email": email, "password": "genie-demo-123"},
+                   timeout=90).raise_for_status()
     profile = {"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}
     token = httpx.post(f"{BASE}/api/eval/token", json=profile, timeout=90).raise_for_status().json()["token"]
     async with streamablehttp_client(f"{BASE}/mcp", headers={"Authorization": f"Bearer {token}"}) as (r, w, _):

@@ -1,6 +1,7 @@
 """Genie: an LLM with tool calling on top of the same MCP server external assistants use."""
 import asyncio
 import json
+import re
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -157,6 +158,15 @@ def _preview_text(p: dict) -> str:
     return "\n".join(lines)
 
 
+def _refusal_text(error: str) -> str:
+    message = re.sub(r"^.*?\b[A-Z][A-Z_]{3,}: ", "", error)
+    text = f"I couldn't make that change. {message}"
+    over = re.search(r"Cart would be ₹(\d+)", error)
+    if over:
+        text += f" To allow it, repeat your request and add “budget ₹{over.group(1)}”."
+    return text
+
+
 def _pending(preview: dict) -> dict:
     if preview["needs_high_value_ack"]:
         return {"type": "high_value", "total": preview["cart"]["total"]}
@@ -209,6 +219,7 @@ async def run_turn(user: dict, token: str, text: str):
                     messages = [{"role": "system", "content": SYSTEM},
                                 {"role": "system", "content": _context(user, state)},
                                 *state["history"][-8:], {"role": "user", "content": text}]
+                    refused = None  # why the last cart change was rejected, if it was
                     for _round in range(MAX_ROUNDS):
                         message = None
                         async for kind, value in llm_stream(messages, tools):
@@ -234,6 +245,8 @@ async def run_turn(user: dict, token: str, text: str):
                             else:
                                 data, event = await _call(session, name, _guarded_args(name, args, state["limits"]))
                                 yield event
+                                if name == "add_to_cart":
+                                    refused = data.get("error")
                                 if name == "search_restaurants" and "restaurants" in data:
                                     state["options"] = [[d["dish_id"], d["name"], d["price"], r["name"]]
                                                         for r in data["restaurants"]
@@ -248,6 +261,8 @@ async def run_turn(user: dict, token: str, text: str):
 
                     cart = commerce.view_cart(user)
                     changed = cart["items"] != cart_before["items"]
+                    if refused:  # say why in our own words; the model sometimes replies with nothing
+                        reply = _refusal_text(refused)
                     if cart["items"] and (changed or pending or nlu.wants_checkout(text)):
                         args = _guarded_args("preview_order", {}, state["limits"])
                         data, event = await _call(session, "preview_order", args)

@@ -182,3 +182,15 @@ def test_streamed_tool_calls_are_reassembled(monkeypatch):
     (kind, (message, usage)), = asyncio.run(run())
     assert message["tool_calls"][0]["function"] == {"name": "view_cart", "arguments": "{}"}
     assert usage["prompt_tokens"] == 7
+
+
+def test_genie_explains_a_refused_change(base, new_user, monkeypatch):
+    _, token = new_user()
+    d = dish(lambda d: safe(d) and 150 < d["price"] <= 300)
+    monkeypatch.setattr(agent, "llm_stream", scripted(("add_to_cart", {"dish_id": d["id"]}), "Added."))
+    chat(base, token, "lunch under 300")
+    monkeypatch.setattr(agent, "llm_stream", scripted(
+        ("add_to_cart", {"dish_id": d["id"], "quantity": 2, "mode": "set"}), ""))
+    reply = chat(base, token, "make it two")[-1]["reply"]
+    assert "above the ₹300 limit" in reply and f"budget ₹{d['price'] * 2}" in reply
+    assert "1 ×" in reply  # the unchanged cart is still previewed

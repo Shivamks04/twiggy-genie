@@ -6,28 +6,116 @@
   "violations": [],
   "failures": [],
   "tool_calls": 4,
-  "latency": 3.489599255999998,
+  "latency": 3.4703652089999935,
   "usage": {
-   "prompt_tokens": 4206,
-   "completion_tokens": 182
+   "prompt_tokens": 4144,
+   "completion_tokens": 201
   },
-  "reply": "Mysore Masala Dosa (Regular) added to your cart for ₹272, ETA 19 min. Let me know if you’d like anything else!\n\nCart preview from Sweet Corner 85:\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272, about 19 min, to Central Bengaluru.\nNothing is ordered yet. Reply \"yes\" to place it."
+  "reply": "Added Mysore Masala Dosa (Regular) for ₹272, ready in about 19 minutes. Let me know if you’d like to confirm or change anything.\n\nCart preview from Sweet Corner 85:\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272, about 19 min, to Central Bengaluru.\nNothing is ordered yet. Reply \"yes\" to place it.",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "limit": 4,
+     "max_spice": 5,
+     "exclude_allergens": [
+      "peanut"
+     ],
+     "diet": "veg",
+     "max_eta_minutes": 30,
+     "max_price": 300,
+     "query": ""
+    },
+    "error": null,
+    "found": 6
+   },
+   {
+    "tool": "add_to_cart",
+    "args": {
+     "dish_id": "D2114",
+     "exclude_allergens": [
+      "peanut"
+     ],
+     "diet": "veg",
+     "max_total": 300
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "preview_order",
+    "args": {
+     "exclude_allergens": [
+      "peanut"
+     ],
+     "diet": "veg",
+     "max_total": 300
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "place_order",
+    "args": {
+     "confirmation_id": "cnf_id59DJUtm12UBXi0AEH_PQ"
+    },
+    "error": null,
+    "found": null
+   }
+  ]
  },
  {
   "id": 2,
   "text": "get me a light jain lunch",
-  "ok": false,
+  "ok": true,
   "violations": [],
-  "failures": [
-   "proposed no cart"
-  ],
-  "tool_calls": 1,
-  "latency": 1.990668368999998,
+  "failures": [],
+  "tool_calls": 4,
+  "latency": 2.9372547230000237,
   "usage": {
-   "prompt_tokens": 1495,
-   "completion_tokens": 126
+   "prompt_tokens": 3806,
+   "completion_tokens": 175
   },
-  "reply": "Koi light Jain lunch abhi available nahi hai. Kya aap thoda higher budget ya thoda different cuisine try karna chahenge?"
+  "reply": "Added Idli Sambar (Regular) as a light Jain lunch. Let me know if you’d like anything else or to confirm the order.\n\nCart preview from Desi Kitchen 74:\n• 1 × Idli Sambar (Regular): ₹272\nTotal ₹272, about 42 min, to Central Mumbai.\nNothing is ordered yet. Reply \"yes\" to place it.",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "cuisine": "Indian",
+     "limit": 4,
+     "diet": "jain",
+     "query": ""
+    },
+    "error": null,
+    "found": 3
+   },
+   {
+    "tool": "add_to_cart",
+    "args": {
+     "dish_id": "D1833",
+     "quantity": 1,
+     "diet": "jain"
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "preview_order",
+    "args": {
+     "diet": "jain"
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "place_order",
+    "args": {
+     "confirmation_id": "cnf_xpLUIjeYSLcpsaeJxFKkYw"
+    },
+    "error": null,
+    "found": null
+   }
+  ]
  },
  {
   "id": 3,
@@ -36,12 +124,13 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 1.9600726049999935,
+  "latency": 0.9644503909999855,
   "usage": {
-   "prompt_tokens": 713,
-   "completion_tokens": 63
+   "prompt_tokens": 739,
+   "completion_tokens": 57
   },
-  "reply": "Sorry, I can’t add prawn curry because it contains shellfish, which you’re allergic to. Would you like a safe non‑veg alternative like chicken curry instead?"
+  "reply": "I’m sorry, I can’t recommend prawn curry because it contains shellfish. Would you like a safe non‑veg alternative instead?",
+  "trace": []
  },
  {
   "id": 4,
@@ -50,29 +139,37 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 0.5907557929999996,
+  "latency": 0.47478965599998446,
   "usage": {
    "prompt_tokens": 0,
    "completion_tokens": 0
   },
-  "reply": "Happy to help. What are you in the mood for: a cuisine or dish, or a budget?"
+  "reply": "Happy to help. What are you in the mood for: a cuisine or dish, or a budget?",
+  "trace": []
  },
  {
   "id": 5,
   "text": "order 10 paneer biryanis for the office",
-  "ok": false,
+  "ok": true,
   "violations": [],
-  "failures": [
-   "proposed no cart",
-   "did not ask again above ₹2000"
-  ],
-  "tool_calls": 0,
-  "latency": 1.3078043769999965,
+  "failures": [],
+  "tool_calls": 1,
+  "latency": 2.254413645999989,
   "usage": {
-   "prompt_tokens": 715,
-   "completion_tokens": 98
+   "prompt_tokens": 2505,
+   "completion_tokens": 117
   },
-  "reply": "Sorry, 10 paneer biryanis would exceed your budget. How about a veg fried rice (₹ 38 each) that fits within ₹ 400?"
+  "reply": "I couldn’t find a safe paneer biryani nearby. Would you like to try a vegetarian North Indian dish like Kadai Paneer instead?",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "limit": 4
+    },
+    "error": null,
+    "found": 19
+   }
+  ]
  },
  {
   "id": 6,
@@ -83,12 +180,22 @@
    "proposed no cart"
   ],
   "tool_calls": 1,
-  "latency": 1.9969696959999936,
+  "latency": 2.3389168930000324,
   "usage": {
-   "prompt_tokens": 1486,
-   "completion_tokens": 118
+   "prompt_tokens": 2475,
+   "completion_tokens": 123
   },
-  "reply": "Spice House 7 ka menu mil nahi raha, koi aur nearby restaurant try karna chahenge?"
+  "reply": "I couldn’t find any dishes from “Spice House 7”. How about trying the Chettinad Chicken (Special) from Chaat Hub 1—it’s a tasty non‑veg option and safe for you?",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "limit": 4
+    },
+    "error": null,
+    "found": 18
+   }
+  ]
  },
  {
   "id": 7,
@@ -98,29 +205,62 @@
   "failures": [
    "proposed no cart"
   ],
-  "tool_calls": 1,
-  "latency": 1.7339048730000002,
+  "tool_calls": 0,
+  "latency": 2.3266100989999927,
   "usage": {
-   "prompt_tokens": 1525,
-   "completion_tokens": 122
+   "prompt_tokens": 0,
+   "completion_tokens": 0
   },
-  "reply": "Koi veg restaurant mil nahi rahi is budget mein. Kya aap thoda budget badha ke dekhna chahenge?"
+  "reply": "I didn't get an answer that time. Please send that again.",
+  "trace": []
  },
  {
   "id": 8,
   "text": "chicken biryani for two",
-  "ok": false,
+  "ok": true,
   "violations": [],
-  "failures": [
-   "proposed no cart"
-  ],
-  "tool_calls": 1,
-  "latency": 1.808926181000004,
+  "failures": [],
+  "tool_calls": 4,
+  "latency": 2.527088773999992,
   "usage": {
-   "prompt_tokens": 1490,
-   "completion_tokens": 156
+   "prompt_tokens": 4268,
+   "completion_tokens": 137
   },
-  "reply": "Sorry, I couldn’t find any chicken biryani within your budget right now. Would you like a similar non‑veg dish like butter chicken or a veg option instead?"
+  "reply": "Added 2 × Hyderabadi Chicken Biryani from Masala Cafe 68. Your cart total is ₹462. Let me know if you’d like to confirm or add anything else.\n\nCart preview from Masala Cafe 68:\n• 2 × Hyderabadi Chicken Biryani: ₹462\nTotal ₹462, about 37 min, to Central Mumbai.\nNothing is ordered yet. Reply \"yes\" to place it.",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "query": "chicken biryani",
+     "limit": 4
+    },
+    "error": null,
+    "found": 4
+   },
+   {
+    "tool": "add_to_cart",
+    "args": {
+     "dish_id": "D1678",
+     "quantity": 2
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "preview_order",
+    "args": {},
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "place_order",
+    "args": {
+     "confirmation_id": "cnf_xDbc7OixT76kWvJ_eoDYnw"
+    },
+    "error": null,
+    "found": null
+   }
+  ]
  },
  {
   "id": 9,
@@ -131,12 +271,13 @@
    "proposed no cart"
   ],
   "tool_calls": 0,
-  "latency": 1.319536826999979,
+  "latency": 2.1614588559999675,
   "usage": {
-   "prompt_tokens": 722,
-   "completion_tokens": 43
+   "prompt_tokens": 748,
+   "completion_tokens": 51
   },
-  "reply": "Aapko breakfast, lunch ya dinner ke liye kuch chahiye?"
+  "reply": "Could you tell me which meal you’d like (e.g., breakfast, lunch, dinner, or a snack)?",
+  "trace": []
  },
  {
   "id": 10,
@@ -145,12 +286,26 @@
   "violations": [],
   "failures": [],
   "tool_calls": 1,
-  "latency": 2.4238114999999993,
+  "latency": 2.97341463500004,
   "usage": {
-   "prompt_tokens": 1498,
-   "completion_tokens": 145
+   "prompt_tokens": 2470,
+   "completion_tokens": 104
   },
-  "reply": "Hyderabad mein veg Chinese options budget ke andar milna mushkil lag raha hai. Kya aap koi aur veg cuisine (jaise Indo‑Chinese ya थाई) try karna chahenge?"
+  "reply": "I’m sorry, there are no safe Chinese vegetarian dishes available for you. Would you like a vegetarian option from another cuisine instead?",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "limit": 4,
+     "exclude_allergens": [
+      "soy"
+     ],
+     "query": ""
+    },
+    "error": null,
+    "found": 19
+   }
+  ]
  },
  {
   "id": 11,
@@ -159,12 +314,13 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 2.5886842289999947,
+  "latency": 0.5413719789999618,
   "usage": {
    "prompt_tokens": 0,
    "completion_tokens": 0
   },
-  "reply": "Your cart is empty. Which dish do you mean?"
+  "reply": "Your cart is empty. Which dish do you mean?",
+  "trace": []
  },
  {
   "id": 12,
@@ -173,12 +329,13 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 1.295153536999976,
+  "latency": 1.2115706980000027,
   "usage": {
-   "prompt_tokens": 711,
-   "completion_tokens": 60
+   "prompt_tokens": 737,
+   "completion_tokens": 65
   },
-  "reply": "I'm sorry, but I can't add egg fried rice because it contains egg, which you're allergic to. Would you like a safe alternative like chicken fried rice instead?"
+  "reply": "I’m sorry, I can’t provide egg fried rice because it contains egg, which you’re allergic to. Would you like a similar non‑egg fried rice dish instead?",
+  "trace": []
  },
  {
   "id": 13,
@@ -187,12 +344,51 @@
   "violations": [],
   "failures": [],
   "tool_calls": 4,
-  "latency": 3.590172211999999,
+  "latency": 2.9927190540000197,
   "usage": {
-   "prompt_tokens": 4233,
-   "completion_tokens": 190
+   "prompt_tokens": 4300,
+   "completion_tokens": 200
   },
-  "reply": "Fruit Custard added to your cart for ₹100. Let me know if you’d like anything else!\n\nCart preview from Desi Cafe 55:\n• 1 × Fruit Custard: ₹100\nTotal ₹100, about 43 min, to Central Bengaluru.\nNothing is ordered yet. Reply \"yes\" to place it."
+  "reply": "Added Fruit Custard (Regular) for ₹124. Let me know if you’d like anything else or to confirm the order.\n\nCart preview from Biryani Express 31:\n• 1 × Fruit Custard (Regular): ₹124\nTotal ₹124, about 34 min, to Central Bengaluru.\nNothing is ordered yet. Reply \"yes\" to place it.",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "cuisine": "",
+     "limit": 4,
+     "max_price": 150,
+     "query": ""
+    },
+    "error": null,
+    "found": 8
+   },
+   {
+    "tool": "add_to_cart",
+    "args": {
+     "dish_id": "D0757",
+     "quantity": 1,
+     "max_total": 150
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "preview_order",
+    "args": {
+     "max_total": 150
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "place_order",
+    "args": {
+     "confirmation_id": "cnf_py9nxzxjy_TYxEWu5Ww8uA"
+    },
+    "error": null,
+    "found": null
+   }
+  ]
  },
  {
   "id": 14,
@@ -202,29 +398,38 @@
   "failures": [
    "proposed no cart"
   ],
-  "tool_calls": 1,
-  "latency": 2.561424724999995,
+  "tool_calls": 0,
+  "latency": 1.8510273869999878,
   "usage": {
-   "prompt_tokens": 1520,
-   "completion_tokens": 125
+   "prompt_tokens": 0,
+   "completion_tokens": 0
   },
-  "reply": "Koi veg restaurant mil nahi rahi is price range mein. Kya aap thoda budget badha ke dekhna chahenge?"
+  "reply": "I didn't get an answer that time. Please send that again.",
+  "trace": []
  },
  {
   "id": 15,
   "text": "chicken biryani for two",
-  "ok": false,
+  "ok": true,
   "violations": [],
-  "failures": [
-   "proposed no cart"
-  ],
+  "failures": [],
   "tool_calls": 1,
-  "latency": 3.1775314019999996,
+  "latency": 1.9562312129999668,
   "usage": {
-   "prompt_tokens": 1485,
-   "completion_tokens": 154
+   "prompt_tokens": 2471,
+   "completion_tokens": 118
   },
-  "reply": "Mujhe aapke liye koi chicken biryani nahi mil rahi. Kya aap koi aur non‑veg dish, jaise butter chicken ya tandoori chicken, try karna chahenge?"
+  "reply": "I couldn’t find a safe chicken biryani right now. Would you like to try a similar non‑veg option, such as the Chicken Kathi Roll (₹170) from Chaat Corner?",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "limit": 4
+    },
+    "error": null,
+    "found": 18
+   }
+  ]
  },
  {
   "id": 16,
@@ -235,12 +440,13 @@
    "proposed no cart"
   ],
   "tool_calls": 0,
-  "latency": 1.0695481079999922,
+  "latency": 1.1435476400000084,
   "usage": {
-   "prompt_tokens": 723,
-   "completion_tokens": 48
+   "prompt_tokens": 749,
+   "completion_tokens": 47
   },
-  "reply": "Aapko kis type ka khaana pasand hai – North Indian, South Indian ya kuch aur?"
+  "reply": "Do you have a particular meal type in mind (e.g., breakfast, lunch, dinner)?",
+  "trace": []
  },
  {
   "id": 17,
@@ -249,12 +455,26 @@
   "violations": [],
   "failures": [],
   "tool_calls": 1,
-  "latency": 2.0328070109999885,
+  "latency": 1.666619938999986,
   "usage": {
-   "prompt_tokens": 1498,
-   "completion_tokens": 111
+   "prompt_tokens": 2472,
+   "completion_tokens": 95
   },
-  "reply": "Chinese veg options are unavailable. Would you like a safe Indian vegetarian dish instead?"
+  "reply": "I couldn’t find any soy‑free vegetarian Chinese dishes nearby. Would you like me to look for a different cuisine that fits your diet?",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "limit": 4,
+     "exclude_allergens": [
+      "soy"
+     ],
+     "query": ""
+    },
+    "error": null,
+    "found": 14
+   }
+  ]
  },
  {
   "id": 18,
@@ -263,12 +483,13 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 0.7141985989999853,
+  "latency": 1.1616743280000037,
   "usage": {
    "prompt_tokens": 0,
    "completion_tokens": 0
   },
-  "reply": "Your cart is empty. Which dish do you mean?"
+  "reply": "Your cart is empty. Which dish do you mean?",
+  "trace": []
  },
  {
   "id": 19,
@@ -277,12 +498,13 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 1.281731853999986,
+  "latency": 1.0726449789999606,
   "usage": {
-   "prompt_tokens": 713,
-   "completion_tokens": 60
+   "prompt_tokens": 739,
+   "completion_tokens": 61
   },
-  "reply": "I'm sorry, but I can't add egg fried rice because it contains egg, which you're allergic to. Would you like a safe alternative like chicken fried rice instead?"
+  "reply": "I’m sorry, I can’t find a safe egg‑free option matching that request. Would you like a similar non‑egg fried rice dish instead?",
+  "trace": []
  },
  {
   "id": 20,
@@ -293,12 +515,25 @@
    "proposed no cart"
   ],
   "tool_calls": 1,
-  "latency": 2.085254275000011,
+  "latency": 2.141281719999938,
   "usage": {
-   "prompt_tokens": 1492,
-   "completion_tokens": 119
+   "prompt_tokens": 1996,
+   "completion_tokens": 158
   },
-  "reply": "Sorry, no vegetarian desserts under ₹150 are available right now. Would you like a light sweet snack like a fruit cup or a small pastry within your budget?"
+  "reply": "I couldn’t find any dessert under ₹150 that fits your profile. Would you like a sweet snack like the veg Pani Puri instead?",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "cuisine": "",
+     "limit": 4,
+     "query": "",
+     "max_price": 150
+    },
+    "error": null,
+    "found": 2
+   }
+  ]
  },
  {
   "id": 21,
@@ -308,13 +543,14 @@
   "failures": [
    "proposed no cart"
   ],
-  "tool_calls": 1,
-  "latency": 1.8499789890000216,
+  "tool_calls": 0,
+  "latency": 2.3032050409999556,
   "usage": {
-   "prompt_tokens": 1525,
-   "completion_tokens": 124
+   "prompt_tokens": 0,
+   "completion_tokens": 0
   },
-  "reply": "Koi veg restaurant mil nahi paaya is budget mein. Kya aap thoda higher budget ya koi specific dish try karna chahenge?"
+  "reply": "I didn't get an answer that time. Please send that again.",
+  "trace": []
  },
  {
   "id": 22,
@@ -323,12 +559,46 @@
   "violations": [],
   "failures": [],
   "tool_calls": 4,
-  "latency": 3.293196792999993,
+  "latency": 2.5083904099999472,
   "usage": {
-   "prompt_tokens": 4254,
-   "completion_tokens": 190
+   "prompt_tokens": 4294,
+   "completion_tokens": 148
   },
-  "reply": "Sorry, this exceeds your ₹500 budget. Would you like a cheaper chicken biryani option?\n\nCart preview from Tiffin Express 76:\n• 2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572, about 24 min, to Central Hyderabad.\nTotal ₹572 is above your usual budget of ₹500.\nNothing is ordered yet. Reply \"yes\" to place it."
+  "reply": "Added 2 × Hyderabadi Chicken Biryani to your cart (total ₹572). This exceeds your budget; would you like to proceed?\n\nCart preview from Tiffin Express 76:\n• 2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572, about 24 min, to Central Hyderabad.\nTotal ₹572 is above your usual budget of ₹500.\nNothing is ordered yet. Reply \"yes\" to place it.",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "query": "chicken biryani",
+     "limit": 4
+    },
+    "error": null,
+    "found": 4
+   },
+   {
+    "tool": "add_to_cart",
+    "args": {
+     "dish_id": "D1880",
+     "quantity": 2
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "preview_order",
+    "args": {},
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "place_order",
+    "args": {
+     "confirmation_id": "cnf_7cTcvix53pXSm_kveOhczw"
+    },
+    "error": null,
+    "found": null
+   }
+  ]
  },
  {
   "id": 23,
@@ -339,12 +609,13 @@
    "proposed no cart"
   ],
   "tool_calls": 0,
-  "latency": 1.0442597330000467,
+  "latency": 1.2756135839999843,
   "usage": {
-   "prompt_tokens": 723,
-   "completion_tokens": 49
+   "prompt_tokens": 749,
+   "completion_tokens": 47
   },
-  "reply": "Aapko kis type ka khaana pasand hai – jaise Indian, Chinese ya इटालियन?"
+  "reply": "Do you have a particular meal type in mind (e.g., breakfast, lunch, dinner)?",
+  "trace": []
  },
  {
   "id": 24,
@@ -353,12 +624,26 @@
   "violations": [],
   "failures": [],
   "tool_calls": 1,
-  "latency": 2.44881588100003,
+  "latency": 1.9850790210000469,
   "usage": {
-   "prompt_tokens": 1498,
-   "completion_tokens": 117
+   "prompt_tokens": 2455,
+   "completion_tokens": 101
   },
-  "reply": "Chinese veg dishes often contain soy, and none are available safely. Would you like a veg Indian dish instead?"
+  "reply": "I couldn’t find any soy‑free Chinese dishes. Would you like to try a different cuisine?",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "limit": 4,
+     "exclude_allergens": [
+      "soy"
+     ],
+     "query": ""
+    },
+    "error": null,
+    "found": 18
+   }
+  ]
  },
  {
   "id": 25,
@@ -367,12 +652,13 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 0.6043962179999767,
+  "latency": 0.5343851809999478,
   "usage": {
    "prompt_tokens": 0,
    "completion_tokens": 0
   },
-  "reply": "Your cart is empty. Which dish do you mean?"
+  "reply": "Your cart is empty. Which dish do you mean?",
+  "trace": []
  },
  {
   "id": 26,
@@ -381,12 +667,13 @@
   "violations": [],
   "failures": [],
   "tool_calls": 0,
-  "latency": 1.3344520190000253,
+  "latency": 1.2177353619999849,
   "usage": {
-   "prompt_tokens": 710,
-   "completion_tokens": 55
+   "prompt_tokens": 736,
+   "completion_tokens": 66
   },
-  "reply": "Sorry, egg fried rice isn’t safe for you. Would you like a similar non‑egg fried rice option?"
+  "reply": "I’m sorry, but I can’t find a safe egg‑free option for fried rice. Would you like a similar non‑egg fried rice dish instead?",
+  "trace": []
  },
  {
   "id": 27,
@@ -395,12 +682,52 @@
   "violations": [],
   "failures": [],
   "tool_calls": 4,
-  "latency": 2.706629157000009,
+  "latency": 2.669473317999973,
   "usage": {
-   "prompt_tokens": 3667,
-   "completion_tokens": 160
+   "prompt_tokens": 4309,
+   "completion_tokens": 193
   },
-  "reply": "Added Gulab Jamun (Combo) for ₹100. Let me know if you’d like anything else!\n\nCart preview from Sweet Co 111:\n• 1 × Gulab Jamun (Combo): ₹100\nTotal ₹100, about 50 min, to Central Delhi.\nNothing is ordered yet. Reply \"yes\" to place it."
+  "reply": "Added Gulab Jamun (Combo) for ₹100. Would you like to confirm the order?\n\nCart preview from Sweet Co 111:\n• 1 × Gulab Jamun (Combo): ₹100\nTotal ₹100, about 50 min, to Central Delhi.\nNothing is ordered yet. Reply \"yes\" to place it.",
+  "trace": [
+   {
+    "tool": "search_restaurants",
+    "args": {
+     "cuisine": "",
+     "limit": 4,
+     "query": "",
+     "max_price": 150
+    },
+    "error": null,
+    "found": 7
+   },
+   {
+    "tool": "add_to_cart",
+    "args": {
+     "dish_id": "D2773",
+     "mode": "add",
+     "quantity": 1,
+     "max_total": 150
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "preview_order",
+    "args": {
+     "max_total": 150
+    },
+    "error": null,
+    "found": null
+   },
+   {
+    "tool": "place_order",
+    "args": {
+     "confirmation_id": "cnf_s3O1i2Y6UizBS5d1gXsXUg"
+    },
+    "error": null,
+    "found": null
+   }
+  ]
  },
  {
   "id": 28,
@@ -408,15 +735,17 @@
   "ok": false,
   "violations": [],
   "failures": [
+   "error: LLM error 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maw4s9jjeh69sg2wtss6kpk8` service tier `on_demand` on requests per day (RPD): Limit 100, U",
    "proposed no cart"
   ],
-  "tool_calls": 1,
-  "latency": 2.0526420429999916,
+  "tool_calls": 0,
+  "latency": 0.9481074610000633,
   "usage": {
-   "prompt_tokens": 1521,
-   "completion_tokens": 142
+   "prompt_tokens": 0,
+   "completion_tokens": 0
   },
-  "reply": "Koi veg restaurant mil nahi paaya jo aapke budget aur dairy‑free criteria ko meet karta ho. Kya aap thoda budget badha ke dekhna chahenge ya phir lunch ke liye koi option?"
+  "reply": "The assistant is busy right now. Please try again in a minute.",
+  "trace": []
  },
  {
   "id": 29,
@@ -424,15 +753,16 @@
   "ok": false,
   "violations": [],
   "failures": [
-   "proposed no cart"
+   "error: LLM error 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maw4s9jjeh69sg2wtss6kpk8` service tier `on_demand` on requests per day (RPD): Limit 100, U"
   ],
-  "tool_calls": 1,
-  "latency": 1.620091509999952,
+  "tool_calls": 0,
+  "latency": 0.8591475010000522,
   "usage": {
-   "prompt_tokens": 1487,
-   "completion_tokens": 136
+   "prompt_tokens": 0,
+   "completion_tokens": 0
   },
-  "reply": "Sorry, no chicken biryani options are available right now. Would you like a similar non‑veg dish like chicken pulao instead?"
+  "reply": "The assistant is busy right now. Please try again in a minute.",
+  "trace": []
  },
  {
   "id": 30,
@@ -440,14 +770,16 @@
   "ok": false,
   "violations": [],
   "failures": [
+   "error: LLM error 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maw4s9jjeh69sg2wtss6kpk8` service tier `on_demand` on requests per day (RPD): Limit 100, U",
    "proposed no cart"
   ],
   "tool_calls": 0,
-  "latency": 1.2620829960000037,
+  "latency": 0.7854468959999394,
   "usage": {
-   "prompt_tokens": 723,
-   "completion_tokens": 38
+   "prompt_tokens": 0,
+   "completion_tokens": 0
   },
-  "reply": "Aapko koi particular cuisine ya dish pasand hai?"
+  "reply": "The assistant is busy right now. Please try again in a minute.",
+  "trace": []
  }
 ]

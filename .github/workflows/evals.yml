@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       base_url: {description: "Live app URL (https://...)", required: true}
+      limit: {description: "Number of intents (25 or more)", required: true, default: "30"}
 permissions: {contents: write}
 jobs:
   evals:
@@ -12,8 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install httpx==0.29.0
-      - run: python evals/run.py --base "$BASE"
-        env: {BASE: "${{ inputs.base_url }}"}
+      - run: python evals/run.py --base "$BASE" --limit "$LIMIT"
+        env: {BASE: "${{ inputs.base_url }}", LIMIT: "${{ inputs.limit }}"}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

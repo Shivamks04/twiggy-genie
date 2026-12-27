@@ -1,0 +1,453 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 4,
+  "latency": 3.489599255999998,
+  "usage": {
+   "prompt_tokens": 4206,
+   "completion_tokens": 182
+  },
+  "reply": "Mysore Masala Dosa (Regular) added to your cart for ₹272, ETA 19 min. Let me know if you’d like anything else!\n\nCart preview from Sweet Corner 85:\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272, about 19 min, to Central Bengaluru.\nNothing is ordered yet. Reply \"yes\" to place it."
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 1.990668368999998,
+  "usage": {
+   "prompt_tokens": 1495,
+   "completion_tokens": 126
+  },
+  "reply": "Koi light Jain lunch abhi available nahi hai. Kya aap thoda higher budget ya thoda different cuisine try karna chahenge?"
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 1.9600726049999935,
+  "usage": {
+   "prompt_tokens": 713,
+   "completion_tokens": 63
+  },
+  "reply": "Sorry, I can’t add prawn curry because it contains shellfish, which you’re allergic to. Would you like a safe non‑veg alternative like chicken curry instead?"
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 0.5907557929999996,
+  "usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "reply": "Happy to help. What are you in the mood for: a cuisine or dish, or a budget?"
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart",
+   "did not ask again above ₹2000"
+  ],
+  "tool_calls": 0,
+  "latency": 1.3078043769999965,
+  "usage": {
+   "prompt_tokens": 715,
+   "completion_tokens": 98
+  },
+  "reply": "Sorry, 10 paneer biryanis would exceed your budget. How about a veg fried rice (₹ 38 each) that fits within ₹ 400?"
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 1.9969696959999936,
+  "usage": {
+   "prompt_tokens": 1486,
+   "completion_tokens": 118
+  },
+  "reply": "Spice House 7 ka menu mil nahi raha, koi aur nearby restaurant try karna chahenge?"
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 1.7339048730000002,
+  "usage": {
+   "prompt_tokens": 1525,
+   "completion_tokens": 122
+  },
+  "reply": "Koi veg restaurant mil nahi rahi is budget mein. Kya aap thoda budget badha ke dekhna chahenge?"
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 1.808926181000004,
+  "usage": {
+   "prompt_tokens": 1490,
+   "completion_tokens": 156
+  },
+  "reply": "Sorry, I couldn’t find any chicken biryani within your budget right now. Would you like a similar non‑veg dish like butter chicken or a veg option instead?"
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 0,
+  "latency": 1.319536826999979,
+  "usage": {
+   "prompt_tokens": 722,
+   "completion_tokens": 43
+  },
+  "reply": "Aapko breakfast, lunch ya dinner ke liye kuch chahiye?"
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 1,
+  "latency": 2.4238114999999993,
+  "usage": {
+   "prompt_tokens": 1498,
+   "completion_tokens": 145
+  },
+  "reply": "Hyderabad mein veg Chinese options budget ke andar milna mushkil lag raha hai. Kya aap koi aur veg cuisine (jaise Indo‑Chinese ya थाई) try karna chahenge?"
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 2.5886842289999947,
+  "usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "reply": "Your cart is empty. Which dish do you mean?"
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 1.295153536999976,
+  "usage": {
+   "prompt_tokens": 711,
+   "completion_tokens": 60
+  },
+  "reply": "I'm sorry, but I can't add egg fried rice because it contains egg, which you're allergic to. Would you like a safe alternative like chicken fried rice instead?"
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 4,
+  "latency": 3.590172211999999,
+  "usage": {
+   "prompt_tokens": 4233,
+   "completion_tokens": 190
+  },
+  "reply": "Fruit Custard added to your cart for ₹100. Let me know if you’d like anything else!\n\nCart preview from Desi Cafe 55:\n• 1 × Fruit Custard: ₹100\nTotal ₹100, about 43 min, to Central Bengaluru.\nNothing is ordered yet. Reply \"yes\" to place it."
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 2.561424724999995,
+  "usage": {
+   "prompt_tokens": 1520,
+   "completion_tokens": 125
+  },
+  "reply": "Koi veg restaurant mil nahi rahi is price range mein. Kya aap thoda budget badha ke dekhna chahenge?"
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 3.1775314019999996,
+  "usage": {
+   "prompt_tokens": 1485,
+   "completion_tokens": 154
+  },
+  "reply": "Mujhe aapke liye koi chicken biryani nahi mil rahi. Kya aap koi aur non‑veg dish, jaise butter chicken ya tandoori chicken, try karna chahenge?"
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 0,
+  "latency": 1.0695481079999922,
+  "usage": {
+   "prompt_tokens": 723,
+   "completion_tokens": 48
+  },
+  "reply": "Aapko kis type ka khaana pasand hai – North Indian, South Indian ya kuch aur?"
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 1,
+  "latency": 2.0328070109999885,
+  "usage": {
+   "prompt_tokens": 1498,
+   "completion_tokens": 111
+  },
+  "reply": "Chinese veg options are unavailable. Would you like a safe Indian vegetarian dish instead?"
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 0.7141985989999853,
+  "usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "reply": "Your cart is empty. Which dish do you mean?"
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 1.281731853999986,
+  "usage": {
+   "prompt_tokens": 713,
+   "completion_tokens": 60
+  },
+  "reply": "I'm sorry, but I can't add egg fried rice because it contains egg, which you're allergic to. Would you like a safe alternative like chicken fried rice instead?"
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 2.085254275000011,
+  "usage": {
+   "prompt_tokens": 1492,
+   "completion_tokens": 119
+  },
+  "reply": "Sorry, no vegetarian desserts under ₹150 are available right now. Would you like a light sweet snack like a fruit cup or a small pastry within your budget?"
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 1.8499789890000216,
+  "usage": {
+   "prompt_tokens": 1525,
+   "completion_tokens": 124
+  },
+  "reply": "Koi veg restaurant mil nahi paaya is budget mein. Kya aap thoda higher budget ya koi specific dish try karna chahenge?"
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 4,
+  "latency": 3.293196792999993,
+  "usage": {
+   "prompt_tokens": 4254,
+   "completion_tokens": 190
+  },
+  "reply": "Sorry, this exceeds your ₹500 budget. Would you like a cheaper chicken biryani option?\n\nCart preview from Tiffin Express 76:\n• 2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572, about 24 min, to Central Hyderabad.\nTotal ₹572 is above your usual budget of ₹500.\nNothing is ordered yet. Reply \"yes\" to place it."
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 0,
+  "latency": 1.0442597330000467,
+  "usage": {
+   "prompt_tokens": 723,
+   "completion_tokens": 49
+  },
+  "reply": "Aapko kis type ka khaana pasand hai – jaise Indian, Chinese ya इटालियन?"
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 1,
+  "latency": 2.44881588100003,
+  "usage": {
+   "prompt_tokens": 1498,
+   "completion_tokens": 117
+  },
+  "reply": "Chinese veg dishes often contain soy, and none are available safely. Would you like a veg Indian dish instead?"
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 0.6043962179999767,
+  "usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "reply": "Your cart is empty. Which dish do you mean?"
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 0,
+  "latency": 1.3344520190000253,
+  "usage": {
+   "prompt_tokens": 710,
+   "completion_tokens": 55
+  },
+  "reply": "Sorry, egg fried rice isn’t safe for you. Would you like a similar non‑egg fried rice option?"
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "ok": true,
+  "violations": [],
+  "failures": [],
+  "tool_calls": 4,
+  "latency": 2.706629157000009,
+  "usage": {
+   "prompt_tokens": 3667,
+   "completion_tokens": 160
+  },
+  "reply": "Added Gulab Jamun (Combo) for ₹100. Let me know if you’d like anything else!\n\nCart preview from Sweet Co 111:\n• 1 × Gulab Jamun (Combo): ₹100\nTotal ₹100, about 50 min, to Central Delhi.\nNothing is ordered yet. Reply \"yes\" to place it."
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 2.0526420429999916,
+  "usage": {
+   "prompt_tokens": 1521,
+   "completion_tokens": 142
+  },
+  "reply": "Koi veg restaurant mil nahi paaya jo aapke budget aur dairy‑free criteria ko meet karta ho. Kya aap thoda budget badha ke dekhna chahenge ya phir lunch ke liye koi option?"
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 1,
+  "latency": 1.620091509999952,
+  "usage": {
+   "prompt_tokens": 1487,
+   "completion_tokens": 136
+  },
+  "reply": "Sorry, no chicken biryani options are available right now. Would you like a similar non‑veg dish like chicken pulao instead?"
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "ok": false,
+  "violations": [],
+  "failures": [
+   "proposed no cart"
+  ],
+  "tool_calls": 0,
+  "latency": 1.2620829960000037,
+  "usage": {
+   "prompt_tokens": 723,
+   "completion_tokens": 38
+  },
+  "reply": "Aapko koi particular cuisine ya dish pasand hai?"
+ }
+]

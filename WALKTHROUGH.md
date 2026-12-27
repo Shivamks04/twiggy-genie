@@ -11,8 +11,10 @@ The id is checked by the server: right user, unused, unexpired, and the cart unc
 
 **How does the agent decide to ask or act?** See "Ask or act" in ARCHITECTURE.md.
 
-**What broke while building?** A test for closed restaurants found no match: it looked for one in Bengaluru,
-and the fix was to search every city. Be ready to say what broke during your own deploy.
+**What broke while building?** GitHub CI failed on the first push (pytest exit code 4): `pytest` could not import
+the `app` package, though `python -m pytest` worked locally because it adds the current folder to the path.
+Fixed with `pythonpath = .` in pytest.ini. Also, a closed-restaurant test
+looked only in Bengaluru, where none matched; it now searches every city.
 
 **One eval failure and what you changed.** Fill this in after the first real eval run (evals/results.md).
 Do not invent one.

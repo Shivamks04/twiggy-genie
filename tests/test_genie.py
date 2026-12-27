@@ -236,3 +236,10 @@ def test_rate_limit_switches_to_backup_model(monkeypatch):
 
     asyncio.run(run())
     assert seen == [config.LLM_MODEL, config.LLM_FALLBACK_MODEL]
+
+
+def test_demo_logins_work(base):
+    for email in commerce.DEMO_USERS:
+        res = httpx.post(f"{base}/api/login", json={"email": email, "password": commerce.DEMO_PASSWORD})
+        assert res.status_code == 200 and res.json()["token"]
+    commerce.seed_demo_users()  # safe to run again on every restart

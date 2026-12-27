@@ -17,6 +17,7 @@ mcp_app = mcp.streamable_http_app()
 @asynccontextmanager
 async def lifespan(_app):
     db.init()
+    commerce.seed_demo_users()
     async with mcp.session_manager.run():
         yield
 

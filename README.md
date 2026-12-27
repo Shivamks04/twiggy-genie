@@ -4,10 +4,41 @@ Food ordering by AI agent: a commerce API, a remote MCP server and a web agent, 
 
 **Live:** https://twiggy-genie-3l34.onrender.com
 
+## Test logins
+| Email | Password | Profile |
+|---|---|---|
+| `veg@demo.twiggy.test` | `genie-demo-123` | Vegetarian, no peanut, Bengaluru, ₹500 |
+| `nonveg@demo.twiggy.test` | `genie-demo-123` | Non-veg, Mumbai, ₹800 |
+
+These are shared demo accounts, so others may see the same cart and orders. Sign up for a private one.
+
+## Feature status
+| Item | Status |
+|---|---|
+| M1 Auth and profile | Done |
+| M2 Commerce API, ETA, order simulator, closed restaurants | Done |
+| M3 MCP server, 8 tools, per-user auth | Done; checked live with the official Python MCP client, not yet with Claude Desktop, Cursor or Inspector |
+| M4 Genie agent | Partial: works, but 19/30 on evals (see below) |
+| M5 Guardrails in code | Done; 0 violations in both eval runs |
+| M6 Evals | Done: 30 intents |
+| G1 Streaming and tool trace | Done |
+| G2 Preference memory | Basic: "your usual" from the last order |
+| G3 Live tracking (SSE) | Done |
+| Voice, Hinglish, time-of-day | Built; voice not verified on the live site |
+| Group orders | Not built |
+
+## AI usage log
+| Tool | Used for |
+|---|---|
+| Claude (Anthropic) | Wrote the code, tests, eval script, docs and the fixes; pushed the commits and ran the CI, smoke and eval workflows |
+| Shivam Kumar Singh | Gave the brief and dataset, set up Groq, Neon, GitHub and Render, deployed, tested the live app and reported bugs |
+| Groq `gpt-oss-120b` / `20b` | The model inside Genie at run time |
+
 ## Run locally
 ```bash
 pip install -r requirements-dev.txt
-export LLM_API_KEY=...            # Groq key; without it the API and MCP work, chat does not
+cp .env.example .env              # add your Groq key; without it the API and MCP work, chat does not
+set -a; . ./.env; set +a
 uvicorn app.main:app --port 8000  # open http://localhost:8000
 pytest -q
 ```

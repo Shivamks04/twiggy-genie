@@ -127,6 +127,22 @@ def public_profile(u: dict) -> dict:
     return {k: u[k] for k in ("email", "address", "city", "diet", "allergens", "budget")}
 
 
+DEMO_PASSWORD = "genie-demo-123"  # public on purpose: test logins listed in the README
+DEMO_USERS = {
+    "veg@demo.twiggy.test": {"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500},
+    "nonveg@demo.twiggy.test": {"diet": "nonveg", "allergens": [], "city": "Mumbai", "budget": 800},
+}
+
+
+def seed_demo_users() -> None:
+    for email, profile in DEMO_USERS.items():
+        try:
+            create_user(profile, email, DEMO_PASSWORD)
+        except CommerceError as exc:
+            if exc.code != "EMAIL_TAKEN":
+                raise
+
+
 # ---------- search and menus ----------
 def _blocked(user: dict, exclude_allergens) -> set[str]:
     return set(user["allergens"]) | safety.norm_allergens(exclude_allergens)

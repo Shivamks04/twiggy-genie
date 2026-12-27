@@ -1,9 +1,15 @@
 # Architecture
 
-```
-Browser ── SSE ──> Genie (app/agent.py) ── MCP over HTTP ──┐
-Claude / Cursor ───────────────────────── MCP over HTTP ──> /mcp (app/mcp_server.py)
-Browser / tests ──────────────────────── REST (app/main.py)┴─> app/commerce.py + app/safety.py ─> Postgres
+```mermaid
+flowchart LR
+  B[Browser] -- chat over SSE --> G[Genie agent<br>agent.py]
+  G <-- tool calling --> L[Groq LLM]
+  G -- MCP over HTTP --> M[MCP server /mcp<br>mcp_server.py]
+  E[Claude / Cursor / tests] -- MCP + bearer token --> M
+  B -- REST --> R[Commerce API<br>main.py]
+  M --> C[commerce.py + safety.py]
+  R --> C
+  C --> P[(Postgres on Neon)]
 ```
 One process keeps deployment simple. Genie still talks to the tools over real MCP with the user's token,
 so it has no private path around the server's rules.
@@ -24,6 +30,17 @@ Code asks when the message refers to an empty cart ("make it two") or names noth
 Otherwise the prompt tells the model to ask only if it has no dish, cuisine, taste, budget or meal to go on.
 
 ## Data model
+```mermaid
+erDiagram
+  users ||--o{ tokens : has
+  users ||--o{ cart_items : has
+  users ||--o{ confirmations : gets
+  users ||--o{ orders : places
+  users ||--o| chats : has
+  restaurants ||--o{ dishes : serves
+  restaurants ||--o{ orders : receives
+  dishes ||--o{ cart_items : in
+```
 `users` (profile), `tokens` (SHA-256 only), `cart_items`, `confirmations`, `orders` (price snapshot),
 `chats` (short history, stated limits, pending confirmation). Passwords use salted PBKDF2.
 

@@ -90,6 +90,11 @@ async def llm_stream(messages: list, tools: list):
         for attempt in range(5):
             async with http.stream("POST", f"{config.LLM_BASE_URL}/chat/completions",
                                    json=body, headers=headers) as res:
+                backup = config.LLM_FALLBACK_MODEL
+                if res.status_code == 429 and backup and body["model"] != backup:
+                    log.warning("rate limited on %s, switching to %s", body["model"], backup)
+                    body["model"] = backup  # limits are per model
+                    continue
                 if res.status_code in (429, 500, 502, 503) or (res.status_code == 400 and attempt < 1):
                     wait = float(res.headers.get("retry-after") or 2 ** attempt)
                     if attempt < 4 and wait <= 45:

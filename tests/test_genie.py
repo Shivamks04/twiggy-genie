@@ -217,3 +217,22 @@ def test_search_ignores_filters_the_user_never_gave(base, new_user, monkeypatch)
     events = chat(base, token, "chicken biryani for two")
     result = next(e for e in events if e["type"] == "tool")["result"]
     assert result["total_restaurants"] and "note" not in result
+
+
+def test_rate_limit_switches_to_backup_model(monkeypatch):
+    seen = []
+
+    def handler(request):
+        seen.append(json.loads(request.content)["model"])
+        if len(seen) == 1:
+            return httpx.Response(429)
+        return httpx.Response(200, text='data: {"choices": [{"delta": {"content": "Hi"}}]}\n\n')
+
+    real = httpx.AsyncClient
+    monkeypatch.setattr(agent.httpx, "AsyncClient", lambda **k: real(transport=httpx.MockTransport(handler)))
+
+    async def run():
+        return [x async for x in agent.llm_stream([], [])]
+
+    asyncio.run(run())
+    assert seen == [config.LLM_MODEL, config.LLM_FALLBACK_MODEL]

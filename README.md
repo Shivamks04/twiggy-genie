@@ -46,6 +46,10 @@ the user's words and drops the model's guesses when a search is empty. The scrip
 Bengaluru, Delhi and Pune have no biryani in the dataset. The script was changed to expect a refusal there, so
 the two runs are not measured identically.
 
+**Second run (below): 19/30, 0 violations.** Three of the 11 failures (#28 to #30) hit Groq's free daily
+request limit; a backup model was added afterwards and has not been re-evaluated. Still open: empty model
+replies on dairy-free dinner requests, and needless questions on "jain food, gluten free".
+
 <!-- evals -->
 Run: 2026-12-27 17:50 UTC, 30 intents, model `openai/gpt-oss-120b`, https://twiggy-genie-3l34.onrender.com
 

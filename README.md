@@ -2,7 +2,7 @@
 
 Food ordering by AI agent: a commerce API, a remote MCP server and a web agent, in one FastAPI service.
 
-**Live:** _add your Render URL here_
+**Live:** https://twiggy-genie-3l34.onrender.com
 
 ## Run locally
 ```bash
